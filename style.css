@@ -99,10 +99,11 @@ mark {
   padding-left: 14px; border-left: 1px solid rgba(201,167,106,.45);
   font-family: var(--font-body); font-style: normal; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--on-dark-sub);
 }
-.site-nav { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 4px 34px; }
+.site-nav { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px 36px; }
+.site-nav a.nav-home { margin-left: auto !important; }
 .site-nav a:not(.btn) {
-  font-family: var(--font-body); color: rgba(245,242,236,.82); text-decoration: none;
-  font-size: 13px; font-weight: 400; letter-spacing: .14em; padding: 10px 0; position: relative;
+  font-family: var(--font-body); color: rgba(245,242,236,.86); text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: .18em; padding: 10px 0; position: relative;
 }
 .site-nav a:not(.btn)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--gold);
@@ -111,7 +112,7 @@ mark {
 .site-nav a:not(.btn):hover { color: var(--on-dark); }
 .site-nav a:not(.btn):hover::after { transform: scaleX(1); }
 .site-nav a.nav-home { margin-left: 2px; padding-left: 30px; border-left: 1px solid rgba(201,167,106,.3); color: var(--on-dark-sub); }
-.site-nav .btn-sm { margin-left: 6px; min-height: 40px; padding: 8px 20px; font-size: 13px; letter-spacing: .1em; border-radius: 2px; }
+.site-nav .btn-sm { margin-left: 4px; min-height: 40px; padding: 8px 20px; font-size: 13px; font-weight: 700; letter-spacing: .12em; border-radius: 0; }
 .nav-toggle { display: none; }
 @media (max-width: 1180px) { .brand-sub { display: none; } .site-nav { gap: 4px 24px; } }
 @media (max-width: 960px) {
@@ -133,13 +134,13 @@ mark {
   }
   .site-nav a:not(.btn) { padding: 16px 0; font-size: 15px; border-bottom: 1px solid rgba(201,167,106,.16); }
   .site-nav a:not(.btn)::after { display: none; }
-  .site-nav a.nav-home { margin: 0; padding-left: 0; border-left: 0; }
+  .site-nav a.nav-home { margin: 0 !important; padding-left: 0; border-left: 0; }
   .site-nav .btn-sm { margin: 20px 0 0; min-height: 48px; font-size: 15px; }
   .js .site-nav { display: none; }
   .js .site-nav.is-open { display: flex; }
 }
 
-/* ---------- ファーストビュー：全画面の写真に中央揃えのコピー ---------- */
+/* ---------- ファーストビュー：完成イメージ準拠（暗い全画面写真＋中央の大きな明朝見出し） ---------- */
 .hero-cinema {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
@@ -148,96 +149,92 @@ mark {
 }
 .hero-cinema .hero-media { position: absolute; inset: 0; z-index: -2; }
 .hero-cinema .hero-bg, .hero-cinema .hero-bg img { width: 100%; height: 100%; display: block; }
-.hero-cinema .hero-bg img { object-fit: cover; object-position: 50% 45%; }
-/* 黒のオーバーレイ：全体を均一に落とし、文字の背後と下端だけを少し深くする */
+.hero-cinema .hero-bg img { object-fit: cover; object-position: 50% 30%; }
+/* 暗く落としつつ、上部中央のランプの光だけを残す（周辺を沈める） */
 .hero-cinema::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.30) 55%, rgba(10,10,10,.78) 100%),
-    rgba(10,10,10,.30);
+    radial-gradient(ellipse 60% 55% at 50% 18%, rgba(8,8,8,0) 0%, rgba(8,8,8,.35) 100%),
+    linear-gradient(180deg, rgba(8,8,8,.40) 0%, rgba(8,8,8,.52) 45%, rgba(8,8,8,.72) 80%, rgba(8,8,8,.9) 100%);
 }
 .hero-cinema .hero-inner {
-  width: 100%; max-width: 920px; margin: 0 auto; padding: 96px 32px 104px;
+  width: 100%; max-width: 1080px; margin: 0 auto; padding: 22vh 32px 12vh;
   display: flex; flex-direction: column; align-items: center;
 }
 .hero-cinema .hero-question {
-  display: inline-flex; align-items: center; justify-content: center; gap: 18px; margin: 0 0 34px;
-  font-family: var(--font-body); font-size: 14px; font-weight: 400; letter-spacing: .22em; color: var(--gold-light);
-  text-shadow: 0 1px 12px rgba(0,0,0,.7);
+  display: block; margin: 0 0 30px; font-family: var(--font-body);
+  font-size: 14px; font-weight: 700; letter-spacing: .34em; color: var(--gold);
+  text-shadow: 0 1px 12px rgba(0,0,0,.6);
 }
-.hero-cinema .hero-question::before, .hero-cinema .hero-question::after { content: ""; width: 48px; height: 1px; background: var(--gold); flex: none; }
+.hero-cinema .hero-question::before, .hero-cinema .hero-question::after { content: none; }
 .hero-cinema .hero-title {
-  font-family: "Noto Serif JP", var(--font-mincho); font-weight: 500; color: var(--on-dark);
-  font-size: clamp(32px, 3.9vw, 56px); line-height: 1.55; letter-spacing: .1em;
-  text-shadow: 0 2px 24px rgba(0,0,0,.45);
+  font-family: "Noto Serif JP", var(--font-mincho); font-weight: 600; color: #FBF8F2;
+  font-size: clamp(36px, 4.6vw, 68px); line-height: 1.42; letter-spacing: .06em;
+  text-shadow: 0 4px 30px rgba(0,0,0,.55);
 }
 .hero-cinema .hero-title .accent { color: var(--gold); }
 .hero-cinema .hero-catch {
-  margin-top: 30px; padding-top: 28px; position: relative;
-  font-size: 15px; letter-spacing: .2em; color: rgba(245,242,236,.86);
+  margin-top: 30px; padding: 0; font-size: 20px; font-weight: 500; letter-spacing: .12em; color: rgba(251,248,242,.94);
 }
-.hero-cinema .hero-catch::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 18px; background: var(--gold); transform: translateX(-50%); }
+.hero-cinema .hero-catch::before { content: none; }
+/* 受講情報：区切り記号でつないだ1行のテキスト */
 .hero-cinema .hero-facts {
-  margin: 40px 0 0; display: flex; justify-content: center; flex-wrap: wrap;
-  border-top: 1px solid rgba(201,167,106,.5); border-bottom: 1px solid rgba(201,167,106,.5);
+  margin: 18px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 0;
+  border: 0; max-width: 860px;
 }
 .hero-cinema .hero-facts li {
-  padding: 14px 26px; border: 0; border-left: 1px solid rgba(201,167,106,.32);
-  font-size: 11px; letter-spacing: .12em; line-height: 1.6; color: var(--on-dark-sub);
+  display: inline-flex; align-items: baseline; gap: 8px; padding: 0; border: 0;
+  font-size: 14px; letter-spacing: .06em; line-height: 1.8; color: rgba(245,242,236,.7);
 }
-.hero-cinema .hero-facts li:first-child { border-left: 0; }
-.hero-cinema .hero-facts strong { display: block; font-weight: 500; font-size: 14px; letter-spacing: .1em; color: var(--on-dark); }
-.hero-cinema .hero-facts .nb { display: inline-block; }
-.hero-cinema .hero-actions { margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 36px; }
-.hero-cinema .hero-actions .btn-line { min-height: 56px; padding: 15px 40px; font-size: 15px; letter-spacing: .12em; border-radius: 2px; }
+.hero-cinema .hero-facts li + li::before { content: "•"; margin: 0 16px; color: rgba(245,242,236,.55); }
+.hero-cinema .hero-facts strong { display: inline; font-weight: 400; font-size: 15px; letter-spacing: .06em; color: rgba(245,242,236,.86); }
+.hero-cinema .hero-facts .nb { display: inline; }
+.hero-cinema .hero-actions { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 20px; }
+.hero-cinema .hero-actions .btn {
+  min-height: 60px; padding: 16px 40px; border-radius: 0; font-size: 15px; font-weight: 700; letter-spacing: .16em;
+}
+.hero-cinema .hero-actions .btn-line { border: 1px solid var(--line-green); }
 .hero-cinema .hero-actions .btn-ghost {
-  min-height: 44px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--gold); border-radius: 0; background: none;
-  color: var(--on-dark); font-size: 14px; letter-spacing: .16em;
+  border: 1px solid rgba(245,242,236,.7); background: rgba(10,10,10,.2); color: var(--on-dark);
 }
-.hero-cinema .hero-actions .btn-ghost::after { content: "↓"; font-family: var(--font-serif-en); color: var(--gold); margin-left: 4px; }
-.hero-cinema .hero-actions .btn-ghost:hover { color: var(--gold-light); }
-/* スクロールを促す細い線 */
-.hero-cinema .hero-inner::after {
-  content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 56px; background: linear-gradient(var(--gold), transparent);
-}
+.hero-cinema .hero-actions .btn-ghost::after { content: none; }
+.hero-cinema .hero-actions .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(10,10,10,.35); }
+.hero-cinema .hero-inner::after { content: none; }
 
 /* 高さの低いPC画面（例：1366×768）でも1画面に収める */
 @media (min-width: 761px) and (max-height: 860px) {
-  .hero-cinema .hero-inner { padding: 56px 32px 64px; }
-  .hero-cinema .hero-question { margin-bottom: 24px; }
-  .hero-cinema .hero-title { font-size: clamp(30px, 6.2vh, 48px); line-height: 1.5; }
-  .hero-cinema .hero-catch { margin-top: 20px; padding-top: 22px; }
-  .hero-cinema .hero-catch::before { height: 14px; }
-  .hero-cinema .hero-facts { margin-top: 28px; }
-  .hero-cinema .hero-actions { margin-top: 30px; }
-  .hero-cinema .hero-inner::after { height: 36px; }
+  .hero-cinema .hero-inner { padding: 17vh 32px 8vh; }
+  .hero-cinema .hero-question { margin-bottom: 22px; }
+  .hero-cinema .hero-title { font-size: clamp(32px, 6.6vh, 56px); }
+  .hero-cinema .hero-catch { margin-top: 22px; font-size: 18px; }
+  .hero-cinema .hero-actions { margin-top: 34px; }
+  .hero-cinema .hero-actions .btn { min-height: 54px; }
 }
 
 @media (max-width: 960px) {
   .hero-cinema { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
-  .hero-cinema .hero-facts li { padding: 12px 18px; }
 }
 @media (max-width: 760px) {
-  .hero-cinema .hero-bg img { object-position: 50% 40%; }
+  .hero-cinema .hero-bg img { object-position: 50% 20%; }
   .hero-cinema::before {
     background:
-      linear-gradient(180deg, rgba(10,10,10,.25) 0%, rgba(10,10,10,.42) 40%, rgba(10,10,10,.62) 72%, rgba(10,10,10,.85) 100%);
+      radial-gradient(ellipse 90% 40% at 50% 12%, rgba(8,8,8,0) 0%, rgba(8,8,8,.3) 100%),
+      linear-gradient(180deg, rgba(8,8,8,.35) 0%, rgba(8,8,8,.55) 38%, rgba(8,8,8,.75) 70%, rgba(8,8,8,.92) 100%);
   }
-  .hero-cinema .hero-inner { padding: 64px 20px 84px; }
-  .hero-cinema .hero-question { gap: 12px; margin-bottom: 26px; font-size: 12px; letter-spacing: .14em; }
-  .hero-cinema .hero-question::before, .hero-cinema .hero-question::after { width: 22px; }
+  .hero-cinema .hero-inner { padding: 22vh 20px 48px; padding: 22svh 20px 48px; }
+  .hero-cinema .hero-question { margin-bottom: 22px; font-size: 12px; letter-spacing: .2em; }
   .hero-cinema .hero-question .sp { display: none; }
-  .hero-cinema .hero-title { font-size: clamp(24px, 7.2vw, 32px); line-height: 1.65; letter-spacing: .06em; }
-  .hero-cinema .hero-catch { margin-top: 22px; padding-top: 22px; font-size: 12px; letter-spacing: .1em; }
-  .hero-cinema .hero-catch::before { height: 14px; }
-  .hero-cinema .hero-facts { margin-top: 30px; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-cinema .hero-facts li { padding: 12px 8px; border-left: 0; }
-  .hero-cinema .hero-facts li:nth-child(even) { border-left: 1px solid rgba(201,167,106,.32); }
-  .hero-cinema .hero-facts li:nth-child(n+3) { border-top: 1px solid rgba(201,167,106,.32); }
-  .hero-cinema .hero-facts strong { font-size: 13px; letter-spacing: .06em; }
-  .hero-cinema .hero-actions { margin-top: 32px; width: 100%; gap: 14px; }
-  .hero-cinema .hero-actions .btn-line { width: 100%; min-height: 52px; }
-  .hero-cinema .hero-inner::after { height: 40px; }
+  .hero-cinema .hero-title { font-size: clamp(25px, 7.4vw, 34px); line-height: 1.55; letter-spacing: .04em; }
+  .hero-cinema .hero-catch { margin-top: 18px; font-size: 14px; letter-spacing: .06em; word-break: auto-phrase; text-wrap: balance; }
+  .hero-cinema .hero-facts {
+    margin-top: 18px; width: 100%; max-width: 340px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px;
+  }
+  .hero-cinema .hero-facts li { flex-direction: column; align-items: center; justify-content: flex-start; font-size: 11px; gap: 0; line-height: 1.6; }
+  .hero-cinema .hero-facts .nb { display: inline-block; }
+  .hero-cinema .hero-facts li + li::before { content: none; }
+  .hero-cinema .hero-facts strong { font-size: 12.5px; }
+  .hero-cinema .hero-actions { margin-top: 26px; width: 100%; gap: 10px; }
+  .hero-cinema .hero-actions .btn { width: 100%; min-height: 50px; padding: 12px 20px; font-size: 14px; letter-spacing: .12em; }
 }
 
 /* ---------- セクション共通 ---------- */
@@ -641,4 +638,10 @@ mark {
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .sticky-cta { transition: none; }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-cinema .hero-inner { padding-top: 14svh; }
+  .hero-cinema .hero-question { margin-bottom: 16px; }
+  .hero-cinema .hero-title { font-size: 25px; }
 }
