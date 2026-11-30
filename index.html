@@ -104,53 +104,30 @@
     </div>
   </section>
 
-  <!-- ===== 4. コンセプト「考える。深める。その先へ。」 =====
-       写真の差し替え：各 .concept-media の中を img タグ（images フォルダの写真）に置き換え、data-pending を外す -->
+  <!-- ===== 4. コンセプト（教育理念） ===== -->
   <section class="concept" id="concept">
     <div class="container">
-      <header class="concept-head">
-        <p class="concept-kicker">コンセプト</p>
-        <h2 class="concept-title"><span>考える。</span><span>深める。</span><span>その先へ。</span></h2>
-        <p class="concept-lead">自分のアクションを選んだ理由を、<br class="sp">自分の言葉で説明できるプレイヤーへ。</p>
-      </header>
-
-      <article class="concept-row">
-        <figure class="concept-media">
-          <img src="images/hero-sm.jpg" alt="戦略を書き込んだノートとポーカーチップが並ぶテーブル" width="960" height="540" loading="lazy">
-        </figure>
-        <div class="concept-text">
-          <p class="concept-step"><span class="concept-num">一</span><span class="concept-when">第1回〜第3回</span></p>
-          <h3 class="concept-name">考える。</h3>
-          <p class="concept-catch">アクションには、理由がある。</p>
-          <p class="concept-body">相手のレンジを絞り込み、その相手に対してどのようなアクションが有効なのかを考える。実戦で必要となる思考プロセスを身につけます。</p>
+      <div class="concept-inner">
+        <div class="concept-head">
+          <p class="concept-kicker">コンセプト</p>
+          <h2 class="concept-title"><span>考える。</span><span>深める。</span><span>その先へ。</span></h2>
+          <p class="concept-lead">自分のアクションを選んだ理由を、自分の言葉で説明できるプレイヤーへ。</p>
         </div>
-      </article>
-
-      <article class="concept-row is-reverse">
-        <figure class="concept-media" data-pending>
-          <span class="concept-media-mark" aria-hidden="true">深</span>
-          <figcaption class="visually-hidden">講義資料の写真（準備中）</figcaption>
-        </figure>
-        <div class="concept-text">
-          <p class="concept-step"><span class="concept-num">二</span><span class="concept-when">補講1・補講2</span></p>
-          <h3 class="concept-name">深める。</h3>
-          <p class="concept-catch">戦略の背景にある理論を知る。</p>
-          <p class="concept-body">ポーカー算数やtoy-gameを通じて、戦略が成り立つ仕組みを学ぶ。実戦での判断を支える知識を深めます。</p>
-        </div>
-      </article>
-
-      <article class="concept-row is-goal">
-        <figure class="concept-media" data-pending>
-          <span class="concept-media-mark" aria-hidden="true">先</span>
-          <figcaption class="visually-hidden">ポーカーの写真（準備中）</figcaption>
-        </figure>
-        <div class="concept-text">
-          <p class="concept-step"><span class="concept-num">三</span><span class="concept-when">コーチング終了後</span></p>
-          <h3 class="concept-name">その先へ。</h3>
-          <p class="concept-catch">自分で考え、自分で上達する。</p>
-          <p class="concept-body">自身のプレーを振り返り、課題を見つけ、次の実戦に活かす。コーチングが終わった後も、自分の力で学び続けられることを目指します。</p>
-        </div>
-      </article>
+        <ol class="concept-list">
+          <li>
+            <p class="concept-name">考える。<span>基本講義</span></p>
+            <p class="concept-body">相手のレンジを絞り込み、有効なアクションを考える。実戦で必要となる思考プロセスを身につけます。</p>
+          </li>
+          <li>
+            <p class="concept-name">深める。<span>補講</span></p>
+            <p class="concept-body">ポーカー算数やToy Modelを通じて、戦略が成り立つ仕組みを学びます。</p>
+          </li>
+          <li>
+            <p class="concept-name">その先へ。<span>受講後</span></p>
+            <p class="concept-body">自身のプレーを振り返り、課題を見つけ、自分の力で学び続けられることを目指します。</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -166,8 +143,7 @@
       <!-- 基本講義 -->
       <div class="track">
         <div class="track-side">
-          <p class="track-name">考える。</p>
-          <p class="track-kind">基本講義・全3回</p>
+          <h3 class="track-title">基本講義<span>（全3回）</span></h3>
           <p class="track-note">前の回で学んだことを土台に、PreflopからRiverへ、さらにまだ見ていない場面へと、考える範囲を広げていく3回です。</p>
         </div>
 
@@ -289,8 +265,7 @@
       <!-- 補講 -->
       <div class="track track-extra">
         <div class="track-side">
-          <p class="track-name">深める。</p>
-          <p class="track-kind">補講・全2回</p>
+          <h3 class="track-title">補講<span>（全2回）</span></h3>
           <p class="track-note">基本講義とは別に用意している講義です。こちらも単発で受講できます。</p>
         </div>
         <div class="extras">
@@ -457,10 +432,10 @@
       <h2 class="section-title">料金</h2>
       <div class="price-main">
         <div class="price-card">
-          <p class="price-badge">都度払いOK</p>
-          <p class="price-unit">1回（約2時間）</p>
+          <p class="price-unit">1講義（約2時間）</p>
           <p class="price-value">15,000<span>円</span><small>（税込）</small></p>
-          <p class="price-note">第1〜3回・補講1〜2のうち、受けたい回を単発で選んで受講できます。</p>
+          <p class="price-badge">都度払いOK</p>
+          <p class="price-note">基本講義・補講のうち、受けたい講義を単発で選んで受講できます。</p>
           <ul class="price-meta">
             <li><span>お支払い</span>PayPay または 現金</li>
             <li><span>受講方法</span>オンライン・対面</li>
@@ -468,23 +443,18 @@
           <a class="btn btn-line" href="https://lin.ee/7NI19sO" target="_blank" rel="noopener">公式LINEで申し込む</a>
         </div>
         <div class="price-sets">
-          <p class="price-sets-title">まとめて受講する場合の目安</p>
-          <div class="price-set">
-            <p class="price-set-en">考える。</p>
-            <p class="price-set-name">第1回〜第3回</p>
-            <p class="price-set-value">45,000円<small>（税込）</small></p>
-          </div>
-          <div class="price-set">
-            <p class="price-set-en">深める。</p>
-            <p class="price-set-name">補講1・補講2</p>
-            <p class="price-set-value">30,000円<small>（税込）</small></p>
-          </div>
-          <div class="price-set price-set-all">
-            <p class="price-set-en">すべて</p>
-            <p class="price-set-name">全3回＋補講2回</p>
-            <p class="price-set-value">75,000円<small>（税込）</small></p>
-          </div>
-          <p class="price-sets-note">※ 1回ごとのお支払いです（15,000円 × 受講回数）。</p>
+          <table class="price-table">
+            <caption>すべて受講した場合の合計</caption>
+            <thead>
+              <tr><th scope="col">講義</th><th scope="col">回数</th><th scope="col">合計（税込）</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">基本講義</th><td>3回</td><td>45,000円</td></tr>
+              <tr><th scope="row">補講</th><td>2回</td><td>30,000円</td></tr>
+              <tr class="is-total"><th scope="row">全講義</th><td>5回</td><td>75,000円</td></tr>
+            </tbody>
+          </table>
+          <p class="price-sets-note">※ お支払いは1回ごと（15,000円 × 受講回数）です。</p>
         </div>
       </div>
     </div>
