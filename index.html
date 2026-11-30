@@ -18,8 +18,9 @@
 <link rel="apple-touch-icon" href="images/logo-sm.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap">
-<link rel="preload" as="image" href="images/hero.jpg" imagesrcset="images/hero-sm.jpg 960w, images/hero.jpg 1672w" imagesizes="100vw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@500;600&family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap">
+<link rel="preload" as="image" type="image/webp" href="images/hero-b.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" type="image/webp" href="images/hero-b-sm.webp" media="(max-width: 760px)">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="script.js" defer></script>
@@ -53,12 +54,13 @@
 <main id="main">
 
   <!-- ===== 1. ヒーロー ===== -->
-  <section class="hero">
+  <section class="hero hero-cinema">
     <div class="hero-media">
-    <picture class="hero-bg">
-      <source media="(max-width: 760px)" srcset="images/hero-sm.jpg">
-      <img src="images/hero.jpg" alt="Seeker Startのロゴが入ったポーカーテーブルと、戦略を書き込んだノート" width="1672" height="941" fetchpriority="high">
-    </picture>
+      <picture class="hero-bg">
+        <source media="(max-width: 760px)" srcset="images/hero-b-sm.webp" type="image/webp">
+        <source srcset="images/hero-b.webp" type="image/webp">
+        <img src="images/hero-b.jpg" alt="ランプの灯りに照らされた、チップとカードが置かれたポーカーテーブル" width="1672" height="941" fetchpriority="high">
+      </picture>
     </div>
     <div class="hero-inner">
       <p class="hero-question">そのアクション、<br class="sp">理由まで説明できますか？</p>
